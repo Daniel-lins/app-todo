@@ -10,7 +10,7 @@ export const triggerConfetti = async () => {
       particleCount: 80,
       spread: 70,
       origin: { y: 0.7 },
-      colors: ['#6366f1', '#a855f7', '#ec4899', '#3b82f6', '#10b981'],
+      colors: ['#b6ff28', '#d5ff8c', '#f5f5f3', '#7da628', '#b7b7ae'],
     });
   } catch {
     // Graceful fallback if confetti fails to load

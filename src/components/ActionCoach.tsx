@@ -212,7 +212,7 @@ export function ActionCoach({
   return (
     <section
       aria-label="Começar e acompanhar"
-      className="mb-6 space-y-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5"
+      className="action-coach mb-6 space-y-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5"
     >
       <h2 className="text-lg font-semibold">Um passo de cada vez</h2>
       {grouped && (

@@ -63,11 +63,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside 
       aria-label="Navegação principal"
-      className="hidden md:flex flex-col w-56 lg:w-60 h-screen sticky top-0 shrink-0 bg-[#f5f5f7] dark:bg-[#14151b] border-r border-[#e8e8ec] dark:border-[#242530] p-4 select-none z-20"
+      className="hidden md:flex flex-col w-56 lg:w-60 h-screen sticky top-0 shrink-0 bg-[var(--surface-sidebar)] dark:bg-[var(--surface-sidebar)] border-r border-[var(--border-subtle)] dark:border-[var(--border-subtle)] p-4 select-none z-20"
     >
       {/* Brand Header */}
       <div className="flex items-center gap-2.5 px-2 py-2">
-        <div className="w-8 h-8 rounded-xl bg-[#ede9fe] dark:bg-[#2b275c] text-[#5b4fe9] dark:text-[#a59bfb] flex items-center justify-center shadow-xs">
+        <div className="w-8 h-8 rounded-xl bg-[var(--color-brand-light)] dark:bg-[var(--color-brand-light)] text-[var(--color-brand)] dark:text-[var(--color-brand)] flex items-center justify-center shadow-xs">
           <CheckSquare2 className="w-5 h-5 stroke-[2.2]" />
         </div>
         <span className="font-bold text-base tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -81,7 +81,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           type="button"
           onClick={onOpenRpg}
           title="Abrir evolução deste espaço"
-          className="w-full mt-3 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-left hover:border-[#5b4fe9] transition-colors group"
+          className="w-full mt-3 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-left hover:border-[var(--color-brand)] transition-colors group"
         >
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-1.5 min-w-0">
@@ -104,7 +104,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Barra de XP */}
           <div className="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#5b4fe9] transition-all duration-300"
+              className="h-full rounded-full bg-[var(--color-brand)] transition-all duration-300"
               style={{ width: `${rpgStats.progressPercent}%` }}
             />
           </div>
@@ -129,7 +129,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             aria-current={isNavActive('today') ? 'page' : undefined}
             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
               isNavActive('today')
-                ? 'bg-[#ede9fe] dark:bg-[#252249] text-[#5b4fe9] dark:text-[#a59bfb] font-semibold shadow-xs'
+                ? 'bg-[var(--color-brand-light)] dark:bg-[var(--color-brand-light)] text-[var(--color-brand)] dark:text-[var(--color-brand)] font-semibold shadow-xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
@@ -141,7 +141,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span 
                 className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${
                   isNavActive('today')
-                    ? 'bg-[#5b4fe9]/15 dark:bg-[#a59bfb]/20 text-[#5b4fe9] dark:text-[#a59bfb]'
+                    ? 'bg-[var(--color-brand)]/15 dark:bg-[var(--color-brand)]/20 text-[var(--color-brand)] dark:text-[var(--color-brand)]'
                     : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
                 }`}
               >
@@ -157,7 +157,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             aria-current={isNavActive('all') ? 'page' : undefined}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
               isNavActive('all')
-                ? 'bg-[#ede9fe] dark:bg-[#252249] text-[#5b4fe9] dark:text-[#a59bfb] font-semibold shadow-xs'
+                ? 'bg-[var(--color-brand-light)] dark:bg-[var(--color-brand-light)] text-[var(--color-brand)] dark:text-[var(--color-brand)] font-semibold shadow-xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
@@ -165,7 +165,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="truncate">Todas as tarefas</span>
           </button>
 
-          {([{ id: 'missions', label: 'Missões', Icon: Flag }, { id: 'week', label: 'Minha semana', Icon: CalendarDays }, { id: 'achievements', label: 'Conquistas', Icon: Trophy }] as const).map(({ id, label, Icon }) => <button key={id} type="button" onClick={() => handleNavClick(id)} aria-current={isNavActive(id) ? 'page' : undefined} className={`w-full min-h-11 flex items-center gap-2.5 px-3 rounded-xl text-xs font-medium ${isNavActive(id) ? 'bg-[#ede9fe] dark:bg-[#252249] text-[#5b4fe9] dark:text-[#a59bfb]' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50'}`}><Icon className="w-4 h-4" />{label}</button>)}
+          {([{ id: 'missions', label: 'Missões', Icon: Flag }, { id: 'week', label: 'Minha semana', Icon: CalendarDays }, { id: 'achievements', label: 'Conquistas', Icon: Trophy }] as const).map(({ id, label, Icon }) => <button key={id} type="button" onClick={() => handleNavClick(id)} aria-current={isNavActive(id) ? 'page' : undefined} className={`w-full min-h-11 flex items-center gap-2.5 px-3 rounded-xl text-xs font-medium ${isNavActive(id) ? 'bg-[var(--color-brand-light)] dark:bg-[var(--color-brand-light)] text-[var(--color-brand)] dark:text-[var(--color-brand)]' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50'}`}><Icon className="w-4 h-4" />{label}</button>)}
 
           {/* Fixadas */}
           <button
@@ -174,7 +174,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             aria-current={isNavActive('pinned') ? 'page' : undefined}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
               isNavActive('pinned')
-                ? 'bg-[#ede9fe] dark:bg-[#252249] text-[#5b4fe9] dark:text-[#a59bfb] font-semibold shadow-xs'
+                ? 'bg-[var(--color-brand-light)] dark:bg-[var(--color-brand-light)] text-[var(--color-brand)] dark:text-[var(--color-brand)] font-semibold shadow-xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
@@ -189,7 +189,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             aria-current={isNavActive('completed') ? 'page' : undefined}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
               isNavActive('completed')
-                ? 'bg-[#ede9fe] dark:bg-[#252249] text-[#5b4fe9] dark:text-[#a59bfb] font-semibold shadow-xs'
+                ? 'bg-[var(--color-brand-light)] dark:bg-[var(--color-brand-light)] text-[var(--color-brand)] dark:text-[var(--color-brand)] font-semibold shadow-xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
@@ -220,7 +220,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={onOpenCreateGroup}
-                className="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-400 dark:text-zinc-500 hover:text-[#5b4fe9] dark:hover:text-[#a59bfb] transition-colors flex items-center gap-2"
+                className="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-400 dark:text-zinc-500 hover:text-[var(--color-brand)] dark:hover:text-[var(--color-brand)] transition-colors flex items-center gap-2"
               >
                 <span className="w-2 h-2 rounded-full border border-dashed border-zinc-400 shrink-0" />
                 <span className="truncate italic">Criar primeiro grupo</span>
@@ -236,13 +236,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     aria-current={isGroupActive ? 'page' : undefined}
                     className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
                       isGroupActive
-                        ? 'bg-[#ede9fe] dark:bg-[#252249] text-[#5b4fe9] dark:text-[#a59bfb] font-semibold shadow-xs'
+                        ? 'bg-[var(--color-brand-light)] dark:bg-[var(--color-brand-light)] text-[var(--color-brand)] dark:text-[var(--color-brand)] font-semibold shadow-xs'
                         : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-zinc-100'
                     }`}
                   >
                     <span 
                       className="w-2.5 h-2.5 rounded-full shrink-0 shadow-2xs" 
-                      style={{ backgroundColor: group.color || '#5b4fe9' }}
+                      style={{ backgroundColor: group.color || 'var(--color-brand)' }}
                     />
                     <span className="truncate">{group.name}</span>
                   </button>
@@ -254,7 +254,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Footer Navigation */}
-      <div className="pt-3 border-t border-[#e8e8ec] dark:border-[#242530] space-y-1">
+      <div className="pt-3 border-t border-[var(--border-subtle)] dark:border-[var(--border-subtle)] space-y-1">
         {/* Settings button */}
         <button
           type="button"
@@ -285,7 +285,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={onOpenAuth}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-[#5b4fe9] dark:text-[#a59bfb] hover:bg-[#ede9fe]/60 dark:hover:bg-[#252249]/60 transition-colors"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-[var(--color-brand)] dark:text-[var(--color-brand)] hover:bg-[var(--color-brand-light)]/60 dark:hover:bg-[var(--color-brand-light)]/60 transition-colors"
           >
             <div className="flex items-center gap-2 min-w-0">
               <UserIcon className="w-4 h-4" />

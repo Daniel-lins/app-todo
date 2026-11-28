@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#4f46e5",
+  themeColor: "#101010",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "AppToDo",
   },
   icons: {
-    icon: "/icon-192.png",
+    icon: "/app-mark.svg",
     apple: "/apple-touch-icon.png",
   },
 };

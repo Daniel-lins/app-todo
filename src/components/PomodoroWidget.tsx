@@ -44,9 +44,9 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
       <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
         {/* Lado Esquerdo: Indicador "EM FOCO" + Nome da tarefa vinculada */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#5b4fe9] shrink-0 animate-pulse" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[var(--color-brand)] shrink-0 animate-pulse" />
           <div className="min-w-0">
-            <span className="block text-[10px] font-bold text-[#5b4fe9] tracking-wider uppercase leading-none mb-1">
+            <span className="block text-[10px] font-bold text-[var(--color-brand)] tracking-wider uppercase leading-none mb-1">
               {modeLabel}
             </span>
             <p className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
@@ -68,7 +68,7 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
             onClick={onToggleRun}
             title={isRunning ? 'Pausar Pomodoro' : 'Retomar Pomodoro'}
             aria-label={isRunning ? 'Pausar Pomodoro' : 'Retomar Pomodoro'}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#5b4fe9] hover:bg-[#4d40d9] text-white flex items-center justify-center transition-all duration-150 shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#5b4fe9] focus:ring-offset-2"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] text-white flex items-center justify-center transition-all duration-150 shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:ring-offset-2"
           >
             {isRunning ? (
               <Pause className="w-4 h-4 fill-white stroke-none" />
@@ -83,7 +83,7 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
             onClick={onReset}
             title="Encerrar sessão de Pomodoro"
             aria-label="Encerrar sessão de Pomodoro"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
           >
             <Square className="w-3.5 h-3.5 fill-current" />
           </button>
@@ -93,7 +93,7 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
             type="button"
             onClick={onOpenModal}
             aria-label="Abrir temporizador Pomodoro completo"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
           >
             <span>Pomodoro</span>
             <ChevronUp className="w-3.5 h-3.5" />

@@ -31,12 +31,12 @@ export function getSystemTheme(): ThemeMode {
 }
 
 /**
- * Determina o tema efetivo: preferência explícita se houver, ou preferência do sistema.
+ * Determina o tema efetivo: preferência explícita se houver, ou tema escuro da identidade visual.
  */
 export function getEffectiveTheme(): ThemeMode {
   const saved = getSavedTheme();
   if (saved) return saved;
-  return getSystemTheme();
+  return 'dark';
 }
 
 /**
@@ -62,13 +62,13 @@ export function applyTheme(theme: ThemeMode, isExplicit = false): void {
 }
 
 /**
- * Limpa a preferência explícita, voltando a acompanhar dinamicamente o tema do sistema.
+ * Limpa a preferência explícita, voltando ao tema escuro padrão.
  */
 export function clearExplicitTheme(): void {
   if (typeof window === 'undefined') return;
   try {
     localStorage.removeItem(THEME_STORAGE_KEY);
-    applyTheme(getSystemTheme(), false);
+    applyTheme('dark', false);
   } catch {
     // Armazenamento restrito
   }
@@ -82,7 +82,7 @@ export const THEME_INIT_SCRIPT = `
 (function() {
   try {
     var saved = localStorage.getItem('${THEME_STORAGE_KEY}');
-    var isDark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var isDark = saved !== 'light';
     var root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');

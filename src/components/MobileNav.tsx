@@ -53,7 +53,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
             onSelectTab(id);
             if (id === "groups") onOpenGroups();
           }}
-          className={`flex min-h-12 min-w-11 flex-col items-center justify-center gap-1 rounded-lg text-[10px] min-[360px]:text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-indigo-500 focus-visible:outline-offset-2 ${activeTab === id ? "text-[#5b4fe9] dark:text-[#a59bfb] font-semibold bg-indigo-50 dark:bg-indigo-950/50" : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"}`}
+          className={`flex min-h-12 min-w-11 flex-col items-center justify-center gap-1 rounded-lg text-[10px] min-[360px]:text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-indigo-500 focus-visible:outline-offset-2 ${activeTab === id ? "text-[var(--color-brand)] dark:text-[var(--color-brand)] font-semibold bg-transparent" : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"}`}
         >
           <Icon className="w-5 h-5" aria-hidden="true" />
           <span>{label}</span>

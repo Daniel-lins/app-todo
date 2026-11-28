@@ -589,7 +589,7 @@ export default function Home() {
     : 0;
 
   return (
-    <div className="min-h-screen bg-[#fbfbfb] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col md:flex-row antialiased selection:bg-[#ede9fe] selection:text-[#5b4fe9]">
+    <div className="app-shell min-h-screen bg-[var(--surface-page)] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col md:flex-row antialiased selection:bg-[var(--color-brand-light)] selection:text-[var(--color-brand)]">
       {/* 1. Sidebar à esquerda no Desktop */}
       <Sidebar
         filterStatus={filterStatus}
@@ -619,7 +619,7 @@ export default function Home() {
       {/* 2. Área Principal à direita */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen pb-[calc(9rem+env(safe-area-inset-bottom))] md:pb-24">
         {/* Cabeçalho superior compacto (Desktop) */}
-        <header className="hidden md:flex items-center justify-between px-8 py-3.5 border-b border-zinc-200/80 dark:border-zinc-800 bg-[#fbfbfb]/80 dark:bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-10">
+        <header className="app-header hidden md:flex items-center justify-between px-8 py-3.5 border-b border-zinc-200/80 dark:border-zinc-800 bg-[var(--surface-page)]/80 dark:bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-10">
           {/* Breadcrumb: < Meu espaço / Hoje */}
           <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
             <span className="text-zinc-400 dark:text-zinc-500 font-normal">
@@ -653,7 +653,7 @@ export default function Home() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar"
                 aria-label="Buscar tarefas"
-                className="w-44 lg:w-56 pl-8 pr-3 py-1.5 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-[#5b4fe9] focus:border-[#5b4fe9] transition-all"
+                className="w-44 lg:w-56 pl-8 pr-3 py-1.5 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-[var(--color-brand)] focus:border-[var(--color-brand)] transition-all"
               />
               {searchQuery && (
                 <button
@@ -678,7 +678,7 @@ export default function Home() {
                   <span>Salvo localmente</span>
                 </span>
               ) : syncStatus === "syncing" ? (
-                <span className="inline-flex items-center gap-1.5 text-[#5b4fe9]">
+                <span className="inline-flex items-center gap-1.5 text-[var(--color-brand)]">
                   <Loader2 className="w-3 h-3 animate-spin" />
                   <span>Sincronizando...</span>
                 </span>
@@ -726,7 +726,7 @@ export default function Home() {
                   : "Conectar à sua conta na nuvem"
               }
               aria-label={user ? "Acessar perfil" : "Entrar na conta"}
-              className="w-8 h-8 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 flex items-center justify-center text-sm shadow-xs hover:ring-2 hover:ring-[#5b4fe9] transition-all focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+              className="w-8 h-8 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 flex items-center justify-center text-sm shadow-xs hover:ring-2 hover:ring-[var(--color-brand)] transition-all focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
             >
               {avatarPreset.emoji}
             </button>
@@ -734,9 +734,9 @@ export default function Home() {
         </header>
 
         {/* Topo Mobile (Adaptado para celular conforme mockup) */}
-        <header className="md:hidden flex items-center justify-between px-4 py-3 border-b border-zinc-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 sticky top-0 z-20">
+        <header className="app-header md:hidden flex items-center justify-between px-4 py-3 border-b border-zinc-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 sticky top-0 z-20">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-[#ede9fe] dark:bg-[#2b275c] text-[#5b4fe9] dark:text-[#a59bfb] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-[var(--color-brand-light)] dark:bg-[var(--color-brand-light)] text-[var(--color-brand)] dark:text-[var(--color-brand)] flex items-center justify-center">
               <CheckSquare2 className="w-4 h-4 stroke-[2.5]" />
             </div>
             <span className="font-bold text-base tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -795,7 +795,7 @@ export default function Home() {
         </header>
 
         {/* Conteúdo Central */}
-        <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 flex flex-col">
+        <main className="app-main flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 flex flex-col">
           {(syncError || pomodoro.timerError) && (
             <div
               role="alert"
@@ -829,7 +829,7 @@ export default function Home() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Buscar tarefas no celular"
                 placeholder="Buscar tarefas"
-                className="w-full min-h-11 rounded-lg border border-zinc-200 bg-white pl-10 pr-3 text-sm dark:border-zinc-800 dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+                className="w-full min-h-11 rounded-lg border border-zinc-200 bg-white pl-10 pr-3 text-sm dark:border-zinc-800 dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
               />
             </div>
           )}
@@ -862,7 +862,7 @@ export default function Home() {
               type="button"
               onClick={handleOpenCreate}
               disabled={!isLoaded}
-              className="bg-[#5b4fe9] hover:bg-[#4d40d9] text-white text-xs sm:text-sm font-semibold px-4 py-2 sm:py-2.5 rounded-xl shadow-xs transition-all duration-150 flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#5b4fe9] focus:ring-offset-2 active:scale-98 shrink-0"
+              className="bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] text-white text-xs sm:text-sm font-semibold px-4 py-2 sm:py-2.5 rounded-xl shadow-xs transition-all duration-150 flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:ring-offset-2 active:scale-98 shrink-0"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>
@@ -881,7 +881,7 @@ export default function Home() {
                   </span>
                   <div className="w-36 sm:w-48 h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#5b4fe9] rounded-full transition-all duration-300 ease-out"
+                      className="h-full bg-[var(--color-brand)] rounded-full transition-all duration-300 ease-out"
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>
@@ -901,7 +901,7 @@ export default function Home() {
                     aria-pressed={viewMode === "list"}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-all ${
                       viewMode === "list"
-                        ? "bg-white dark:bg-zinc-800 text-[#5b4fe9] dark:text-[#a59bfb] shadow-xs"
+                        ? "bg-white dark:bg-zinc-800 text-[var(--color-brand)] dark:text-[var(--color-brand)] shadow-xs"
                         : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                     }`}
                   >
@@ -914,7 +914,7 @@ export default function Home() {
                     aria-pressed={viewMode === "kanban"}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-all ${
                       viewMode === "kanban"
-                        ? "bg-white dark:bg-zinc-800 text-[#5b4fe9] dark:text-[#a59bfb] shadow-xs"
+                        ? "bg-white dark:bg-zinc-800 text-[var(--color-brand)] dark:text-[var(--color-brand)] shadow-xs"
                         : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                     }`}
                   >
@@ -932,7 +932,7 @@ export default function Home() {
                     isFilterPanelOpen ||
                     filterCategory !== "all" ||
                     filterPriority !== "all"
-                      ? "border-[#5b4fe9] bg-[#ede9fe]/50 dark:bg-[#5b4fe9]/10 text-[#5b4fe9] dark:text-[#a59bfb]"
+                      ? "border-[var(--color-brand)] bg-[var(--color-brand-light)]/50 dark:bg-[var(--color-brand)]/10 text-[var(--color-brand)] dark:text-[var(--color-brand)]"
                       : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                   }`}
                 >
@@ -956,7 +956,7 @@ export default function Home() {
                         onChange={(e) =>
                           setFilterCategory(e.target.value as Category | "all")
                         }
-                        className="text-xs py-1 px-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-[#5b4fe9]"
+                        className="text-xs py-1 px-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-[var(--color-brand)]"
                       >
                         <option value="all">Todas as categorias</option>
                         {Object.values(CATEGORIES).map((c) => (
@@ -978,7 +978,7 @@ export default function Home() {
                         onChange={(e) =>
                           setFilterPriority(e.target.value as Priority | "all")
                         }
-                        className="text-xs py-1 px-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-[#5b4fe9]"
+                        className="text-xs py-1 px-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-[var(--color-brand)]"
                       >
                         <option value="all">Todas as prioridades</option>
                         {Object.values(PRIORITIES).map((p) => (
@@ -1000,7 +1000,7 @@ export default function Home() {
                         onChange={(e) =>
                           setSortBy(e.target.value as SortOption)
                         }
-                        className="text-xs py-1 px-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-[#5b4fe9]"
+                        className="text-xs py-1 px-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-[var(--color-brand)]"
                       >
                         <option value="createdAt_desc">Mais recentes</option>
                         <option value="dueDate_asc">Prazo mais próximo</option>
@@ -1017,7 +1017,7 @@ export default function Home() {
                           setFilterCategory("all");
                           setFilterPriority("all");
                         }}
-                        className="text-xs text-[#5b4fe9] hover:underline font-medium ml-auto"
+                        className="text-xs text-[var(--color-brand)] hover:underline font-medium ml-auto"
                       >
                         Limpar filtros
                       </button>
@@ -1029,7 +1029,7 @@ export default function Home() {
               {/* 5. Linha de Criação Rápida "+ Adicionar uma tarefa..." */}
               <form
                 onSubmit={handleQuickCaptureSubmit}
-                className="mb-5 relative flex items-center rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 focus-within:border-[#5b4fe9] focus-within:ring-1 focus-within:ring-[#5b4fe9] transition-all"
+                className="mb-5 relative flex items-center rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 focus-within:border-[var(--color-brand)] focus-within:ring-1 focus-within:ring-[var(--color-brand)] transition-all"
               >
                 <div className="pl-3.5 pr-2 text-zinc-400">
                   <Plus className="w-4 h-4" />
@@ -1055,7 +1055,7 @@ export default function Home() {
                     </button>
                     <button
                       type="submit"
-                      className="text-xs font-semibold text-white bg-[#5b4fe9] hover:bg-[#4d40d9] px-3 py-1 rounded-lg transition-colors shadow-xs"
+                      className="text-xs font-semibold text-white bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] px-3 py-1 rounded-lg transition-colors shadow-xs"
                     >
                       Criar
                     </button>
@@ -1353,7 +1353,7 @@ export default function Home() {
           <button
             type="button"
             onClick={handleUndo}
-            className="text-[#a59bfb] dark:text-[#5b4fe9] font-bold hover:underline flex items-center gap-1"
+            className="text-[var(--color-brand)] dark:text-[var(--color-brand)] font-bold hover:underline flex items-center gap-1"
           >
             <RotateCcw className="w-3 h-3" /> Desfazer
           </button>
@@ -1367,7 +1367,7 @@ export default function Home() {
           aria-live="polite"
           className="fixed top-4 left-4 right-4 sm:left-auto sm:max-w-sm z-50 flex items-center gap-3 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 px-4 py-3 rounded-xl shadow-lg border border-zinc-200 dark:border-zinc-700 text-sm"
         >
-          <Sparkles className="w-5 h-5 text-[#5b4fe9] shrink-0" />
+          <Sparkles className="w-5 h-5 text-[var(--color-brand)] shrink-0" />
           <span>
             {xpToast.achievement
               ? `Conquista realizada: ${xpToast.achievement}! `

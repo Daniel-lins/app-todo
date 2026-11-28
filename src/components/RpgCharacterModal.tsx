@@ -15,7 +15,7 @@ const icons = { work: Briefcase, study: BookOpen, health: Heart, finance: Dollar
 function Progress({ value, label }: { value: number; label: string }) {
   return <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}
     className="h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-    <div className="h-full bg-[#5b4fe9] transition-[width] duration-300" style={{ width: `${value}%` }} />
+    <div className="h-full bg-[var(--color-brand)] transition-[width] duration-300" style={{ width: `${value}%` }} />
   </div>;
 }
 
@@ -35,7 +35,7 @@ export function RpgCharacterModal({ isOpen, onClose, rpgStats: stats, scopeName,
           <p className="text-sm text-zinc-600 dark:text-zinc-400 truncate">{scopeName}</p>
         </div>
         <button ref={closeRef} type="button" onClick={onClose} aria-label="Fechar evolução"
-          className="min-h-11 min-w-11 flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-[#5b4fe9]">
+          className="min-h-11 min-w-11 flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]">
           <X className="w-5 h-5" />
         </button>
       </header>
@@ -48,7 +48,7 @@ export function RpgCharacterModal({ isOpen, onClose, rpgStats: stats, scopeName,
               <h3 className="text-2xl font-semibold">Nível {stats.level}</h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{stats.title}</p>
             </div>
-            <span className="text-sm font-semibold text-[#5b4fe9] dark:text-[#a59bfb] tabular-nums whitespace-nowrap">{stats.totalXp} XP</span>
+            <span className="text-sm font-semibold text-[var(--color-brand)] dark:text-[var(--color-brand)] tabular-nums whitespace-nowrap">{stats.totalXp} XP</span>
           </div>
           <Progress value={stats.progressPercent} label={`Progresso para o nível ${stats.level + 1}`} />
           <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400 tabular-nums">
@@ -75,7 +75,7 @@ export function RpgCharacterModal({ isOpen, onClose, rpgStats: stats, scopeName,
                 const next = e.key === 'Home' ? 'areas' : e.key === 'End' ? 'badges' : tab === 'areas' ? 'badges' : 'areas';
                 setTab(next); document.getElementById(`rpg-tab-${next}`)?.focus();
               }
-            }} className={`min-h-11 px-4 border-b-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-[#5b4fe9] ${tab === value ? 'border-[#5b4fe9] text-[#5b4fe9] dark:text-[#a59bfb]' : 'border-transparent text-zinc-600 dark:text-zinc-400'}`}>
+            }} className={`min-h-11 px-4 border-b-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] ${tab === value ? 'border-[var(--color-brand)] text-[var(--color-brand)] dark:text-[var(--color-brand)]' : 'border-transparent text-zinc-600 dark:text-zinc-400'}`}>
             {value === 'areas' ? 'Áreas' : 'Conquistas'}
           </button>)}
         </div>
@@ -96,14 +96,14 @@ export function RpgCharacterModal({ isOpen, onClose, rpgStats: stats, scopeName,
           </div> : <div className="space-y-6">
             <div className="space-y-3">
               <p className="text-sm text-zinc-600 dark:text-zinc-400">Suas conquistas são as missões grandes que você concluiu. Tarefas do dia a dia continuam gerando XP.</p>
-              <button type="button" onClick={onCreateMission} className="min-h-11 px-4 rounded-lg bg-[#5b4fe9] text-white text-sm font-medium hover:bg-[#4d40d9] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#5b4fe9]">Criar missão grande</button>
+              <button type="button" onClick={onCreateMission} className="min-h-11 px-4 rounded-lg bg-[var(--color-brand)] text-white text-sm font-medium hover:bg-[var(--color-brand-hover)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand)]">Criar missão grande</button>
             </div>
             {[true, false].map(achieved => <section key={String(achieved)} className="space-y-3">
               <h3 className="text-sm font-semibold">{achieved ? 'Conquistas realizadas' : 'Missões em andamento'}</h3>
               {!stats.badges.some(b => b.unlocked === achieved) && <p className="text-sm text-zinc-600 dark:text-zinc-400">{achieved ? 'Ao terminar uma missão grande, sua conquista aparece aqui com o nome e a data de conclusão.' : 'Crie um objetivo como “Ler dez livros” e adicione uma etapa para cada livro.'}</p>}
               <ul className="space-y-4">
             {stats.badges.filter(b => b.unlocked === achieved).map(badge => <li key={badge.id} className="flex gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4 last:border-0">
-              <Award className={`w-5 h-5 mt-0.5 shrink-0 ${badge.unlocked ? 'text-[#5b4fe9] dark:text-[#a59bfb]' : 'text-zinc-500'}`} />
+              <Award className={`w-5 h-5 mt-0.5 shrink-0 ${badge.unlocked ? 'text-[var(--color-brand)] dark:text-[var(--color-brand)]' : 'text-zinc-500'}`} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap justify-between gap-1 text-sm"><h3 className="font-medium">{badge.title}</h3><span className="text-zinc-600 dark:text-zinc-400">{badge.unlocked ? 'Conquistada' : 'A conquistar'}</span></div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{badge.unlocked && badge.unlockedAt ? `Concluída em ${new Date(badge.unlockedAt).toLocaleDateString('pt-BR')}` : badge.description}</p>

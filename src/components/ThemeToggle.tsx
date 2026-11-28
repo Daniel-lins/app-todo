@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { 
   ThemeMode, 
   getEffectiveTheme, 
-  getSavedTheme, 
   applyTheme 
 } from '../utils/theme';
 
@@ -22,22 +21,6 @@ export const ThemeToggle: React.FC = () => {
     if (typeof window === 'undefined') return 'dark';
     return getEffectiveTheme();
   });
-
-  useEffect(() => {
-    // Observa mudanças na preferência do sistema se o usuário não tiver escolha explícita salva
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleSystemChange = (e: MediaQueryListEvent) => {
-      const explicit = getSavedTheme();
-      if (!explicit) {
-        const newTheme: ThemeMode = e.matches ? 'dark' : 'light';
-        setTheme(newTheme);
-        applyTheme(newTheme, false);
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleSystemChange);
-    return () => mediaQuery.removeEventListener('change', handleSystemChange);
-  }, []);
 
   const toggleTheme = () => {
     const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';

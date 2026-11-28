@@ -152,9 +152,9 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         e.dataTransfer.setData('text/plain', task.id);
         e.dataTransfer.effectAllowed = 'move';
       }}
-      className={`group relative py-3.5 px-3 sm:px-4 border-b border-zinc-100 dark:border-zinc-800/80 transition-all duration-150 cursor-grab active:cursor-grabbing hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 ${
+      className={`task-card group relative py-3.5 px-3 sm:px-4 border-b border-zinc-100 dark:border-zinc-800/80 transition-all duration-150 cursor-grab active:cursor-grabbing hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 ${
         isPomodoroActiveTask
-          ? 'border-l-[3.5px] border-l-[#5b4fe9] bg-[#5b4fe9]/[0.03] dark:bg-[#5b4fe9]/[0.06]'
+          ? 'border-l-[3.5px] border-l-[var(--color-brand)] bg-[var(--color-brand)]/[0.03] dark:bg-[var(--color-brand)]/[0.06]'
           : ''
       } `}
     >
@@ -166,10 +166,10 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           aria-checked={task.completed}
           onClick={handleToggle}
           aria-label={task.completed ? `Marcar "${task.title}" como pendente` : `Marcar "${task.title}" como concluída`}
-          className={`relative before:absolute before:inset-[-12px] mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#5b4fe9] focus:ring-offset-2 ${
+          className={`relative before:absolute before:inset-[-12px] mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:ring-offset-2 ${
             task.completed
-              ? 'bg-[#5b4fe9] text-white shadow-sm shadow-[#5b4fe9]/30'
-              : 'border-[1.5px] border-zinc-300 dark:border-zinc-600 hover:border-[#5b4fe9] dark:hover:border-[#5b4fe9] bg-white dark:bg-zinc-900'
+              ? 'bg-[var(--color-brand)] text-white shadow-sm shadow-[var(--color-brand)]/30'
+              : 'border-[1.5px] border-zinc-300 dark:border-zinc-600 hover:border-[var(--color-brand)] dark:hover:border-[var(--color-brand)] bg-white dark:bg-zinc-900'
           }`}
         >
           {task.completed && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -177,7 +177,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
         {/* Content */}
         <div className="flex-1 min-w-0">
-          {task.kind === 'mission' && <p className="text-xs font-medium text-[#5b4fe9] dark:text-[#a59bfb] mb-1">{task.completed ? 'Missão conquistada' : 'Missão grande'} · {completedSubs}/{totalSubs} etapas</p>}
+          {task.kind === 'mission' && <p className="text-xs font-medium text-[var(--color-brand)] dark:text-[var(--color-brand)] mb-1">{task.completed ? 'Missão conquistada' : 'Missão grande'} · {completedSubs}/{totalSubs} etapas</p>}
           {/* Title */}
           <div className="flex items-start justify-between gap-3">
             <h3
@@ -188,7 +188,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
               }`}
             >
               {task.pinned && !task.completed && (
-                <Pin className="inline-block w-3.5 h-3.5 mr-1.5 text-[#5b4fe9] fill-[#5b4fe9] rotate-45 -mt-0.5" />
+                <Pin className="inline-block w-3.5 h-3.5 mr-1.5 text-[var(--color-brand)] fill-[var(--color-brand)] rotate-45 -mt-0.5" />
               )}
               {task.title}
             </h3>
@@ -208,7 +208,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                   ref={menuButtonRef}
                   aria-expanded={isMenuOpen}
                   aria-label={`Mais opções da tarefa "${task.title}"`}
-                  className="p-1 min-w-11 min-h-11 -my-2 flex items-center justify-center rounded-md text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+                  className="p-1 min-w-11 min-h-11 -my-2 flex items-center justify-center rounded-md text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
                 >
                   <MoreHorizontal className="w-4 h-4" />
                 </button>
@@ -263,7 +263,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                         }}
                         className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg text-left transition-colors"
                       >
-                        <Pin className={`w-3.5 h-3.5 ${task.pinned ? 'fill-[#5b4fe9] text-[#5b4fe9]' : ''}`} />
+                        <Pin className={`w-3.5 h-3.5 ${task.pinned ? 'fill-[var(--color-brand)] text-[var(--color-brand)]' : ''}`} />
                         <span>{task.pinned ? 'Desafixar tarefa' : 'Fixar tarefa'}</span>
                       </button>
 
@@ -296,7 +296,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                               }}
                               className={`flex-1 text-[11px] py-1 rounded text-center transition-colors ${
                                 task.status === 'todo' || (!task.status && !task.completed)
-                                  ? 'bg-[#5b4fe9] text-white font-medium'
+                                  ? 'bg-[var(--color-brand)] text-white font-medium'
                                   : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                               }`}
                             >
@@ -310,7 +310,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                               }}
                               className={`flex-1 text-[11px] py-1 rounded text-center transition-colors ${
                                 task.status === 'in_progress'
-                                  ? 'bg-[#5b4fe9] text-white font-medium'
+                                  ? 'bg-[var(--color-brand)] text-white font-medium'
                                   : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                               }`}
                             >
@@ -324,7 +324,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                               }}
                               className={`flex-1 text-[11px] py-1 rounded text-center transition-colors ${
                                 task.status === 'completed' || task.completed
-                                  ? 'bg-[#5b4fe9] text-white font-medium'
+                                  ? 'bg-[var(--color-brand)] text-white font-medium'
                                   : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                               }`}
                             >
@@ -486,7 +486,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 <span className="text-zinc-300 dark:text-zinc-600">•</span>
                 <span
                   title="Sincronizando com a nuvem..."
-                  className="inline-flex items-center gap-1 text-[11px] text-[#5b4fe9] font-medium"
+                  className="inline-flex items-center gap-1 text-[11px] text-[var(--color-brand)] font-medium"
                 >
                   <Loader2 className="w-3 h-3 animate-spin" />
                   <span>Sincronizando</span>
@@ -514,7 +514,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 className="flex items-center gap-2.5 text-left text-xs text-zinc-700 dark:text-zinc-300"
               >
                 {st.completed ? (
-                  <CheckSquare className="w-3.5 h-3.5 text-[#5b4fe9]" />
+                  <CheckSquare className="w-3.5 h-3.5 text-[var(--color-brand)]" />
                 ) : (
                   <Square className="w-3.5 h-3.5 text-zinc-400" />
                 )}
@@ -542,11 +542,11 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 value={newSubTaskTitle}
                 onChange={(e) => setNewSubTaskTitle(e.target.value)}
                 placeholder="Nome da subtarefa..."
-                className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 focus:outline-none focus:ring-1 focus:ring-[#5b4fe9] text-zinc-900 dark:text-zinc-100"
+                className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 focus:outline-none focus:ring-1 focus:ring-[var(--color-brand)] text-zinc-900 dark:text-zinc-100"
               />
               <button
                 type="submit"
-                className="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[#5b4fe9] text-white hover:bg-[#4d40d9]"
+                className="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--color-brand)] text-white hover:bg-[var(--color-brand-hover)]"
               >
                 Salvar
               </button>
@@ -565,7 +565,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
             <button
               type="button"
               onClick={() => setIsAddingSub(true)}
-              className="inline-flex items-center gap-1.5 text-xs text-[#5b4fe9] hover:underline pt-1"
+              className="inline-flex items-center gap-1.5 text-xs text-[var(--color-brand)] hover:underline pt-1"
             >
               <Plus className="w-3.5 h-3.5" /> Adicionar subtarefa
             </button>

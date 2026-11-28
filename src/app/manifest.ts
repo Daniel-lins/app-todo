@@ -7,9 +7,10 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Organize suas tarefas com agilidade, quadro Kanban e timer Pomodoro.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#090d16',
-    theme_color: '#4f46e5',
+    background_color: '#101010',
+    theme_color: '#101010',
     icons: [
+      { src: "/app-mark.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       {
         src: '/icon-192.png',
         sizes: '192x192',

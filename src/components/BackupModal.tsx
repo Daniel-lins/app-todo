@@ -257,7 +257,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
           </div>
 
           {getPreviousBackup() !== null && (
-            <button type="button" className="min-h-11 text-sm text-[#5b4fe9] underline" onClick={() => {
+            <button type="button" className="min-h-11 text-sm text-[var(--color-brand)] underline" onClick={() => {
               const previous = getPreviousBackup();
               if (previous) handleExport(previous, getPreviousRewardHistory());
             }}>Baixar cópia anterior à última importação</button>
@@ -448,7 +448,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
                     type="button"
                     disabled={isProcessing}
                     onClick={() => handleConfirmImport(false)}
-                    className="w-full py-2.5 rounded-xl bg-[#5b4fe9] hover:bg-[#4d40d9] text-white font-bold text-xs shadow-md shadow-purple-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] text-white font-bold text-xs shadow-md shadow-purple-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     {isProcessing ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

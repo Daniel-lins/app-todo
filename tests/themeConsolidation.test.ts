@@ -122,15 +122,15 @@ test('Preferência Explícita Persistente vs Preferência do Sistema', async (t)
     documentElement: mockRoot,
   };
 
-  await t.test('Sem escolha explícita, recorre à preferência do sistema (light)', () => {
+  await t.test('Sem escolha explícita, usa o tema escuro da referência mesmo no sistema claro', () => {
     delete mockStorage[THEME_STORAGE_KEY];
     mockSystemDark = false;
     assert.equal(getSavedTheme(), null);
     assert.equal(getSystemTheme(), 'light');
-    assert.equal(getEffectiveTheme(), 'light');
+    assert.equal(getEffectiveTheme(), 'dark');
   });
 
-  await t.test('Sem escolha explícita, recorre à preferência do sistema (dark)', () => {
+  await t.test('Sem escolha explícita, mantém tema escuro no sistema escuro', () => {
     delete mockStorage[THEME_STORAGE_KEY];
     mockSystemDark = true;
     assert.equal(getSavedTheme(), null);
@@ -154,12 +154,12 @@ test('Preferência Explícita Persistente vs Preferência do Sistema', async (t)
     assert.equal(attributes['data-theme'], 'dark');
   });
 
-  await t.test('Limpar preferência explícita restaura acompanhamento do sistema', () => {
+  await t.test('Limpar preferência explícita restaura o tema escuro padrão', () => {
     mockSystemDark = false;
     clearExplicitTheme();
     assert.equal(mockStorage[THEME_STORAGE_KEY], undefined);
-    assert.equal(getEffectiveTheme(), 'light');
-    assert.equal(classListSet.has('dark'), false);
+    assert.equal(getEffectiveTheme(), 'dark');
+    assert.equal(classListSet.has('dark'), true);
   });
 
   // Cleanup

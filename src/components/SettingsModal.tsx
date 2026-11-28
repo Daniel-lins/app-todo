@@ -46,7 +46,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-100 dark:border-zinc-800">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#5b4fe9]/10 text-[#5b4fe9] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[var(--color-brand)]/10 text-[var(--color-brand)] flex items-center justify-center">
               <Settings className="w-5 h-5" />
             </div>
             <div>
@@ -58,7 +58,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar painel de configurações"
-            className="p-2 rounded-xl text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+            className="p-2 rounded-xl text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -69,7 +69,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <span className="block text-sm font-medium">Gamificação</span>
             <span className="block text-xs text-zinc-600 dark:text-zinc-400 mt-1">Mostrar XP, evolução e recompensas. Seu histórico será preservado.</span>
           </span>
-          <input type="checkbox" checked={rpgEnabled} onChange={e => onToggleRpg(e.target.checked)} className="w-5 h-5 shrink-0 accent-[#5b4fe9]" />
+          <input type="checkbox" checked={rpgEnabled} onChange={e => onToggleRpg(e.target.checked)} className="w-5 h-5 shrink-0 accent-[var(--color-brand)]" />
         </label>
         {/* Options list */}
         <div className="space-y-3">
@@ -94,10 +94,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               onClose();
               onOpenBackup();
             }}
-            className="w-full flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors text-left focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+            className="w-full flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors text-left focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
           >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-[#5b4fe9] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-[var(--color-brand)] flex items-center justify-center">
                 <Database className="w-4 h-4" />
               </div>
               <div>
@@ -115,7 +115,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               onClose();
               onOpenNotifications();
             }}
-            className="w-full flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors text-left focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+            className="w-full flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors text-left focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
           >
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
@@ -136,7 +136,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               onClose();
               onOpenShortcuts();
             }}
-            className="w-full flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors text-left focus:outline-none focus:ring-2 focus:ring-[#5b4fe9]"
+            className="w-full flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors text-left focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
           >
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center">

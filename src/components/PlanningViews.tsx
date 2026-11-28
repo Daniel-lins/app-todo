@@ -6,7 +6,7 @@ import type { TodoItem, RpgBadge, GroupMember } from "../types/todo";
 import { getLocalDateString } from "../utils/dateUtils";
 
 const panel =
-  "rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5";
+  "planning-panel rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5";
 const dateLabel = (date: string) =>
   new Date(date.length === 10 ? `${date}T12:00:00` : date).toLocaleDateString(
     "pt-BR",

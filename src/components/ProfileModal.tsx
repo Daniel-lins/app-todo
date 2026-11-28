@@ -107,7 +107,7 @@ const ProfileModalContent: React.FC<
         {/* Content Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Header Profile Identity */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-700/60">
+          <div className="profile-identity flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-700/60">
             <div className={`w-16 h-16 rounded-2xl bg-gradient-to-tr ${currentPreset.bg} flex items-center justify-center text-3xl shadow-md shrink-0`}>
               {currentPreset.emoji}
             </div>

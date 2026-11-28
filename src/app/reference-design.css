@@ -1,0 +1,112 @@
+/* Visual reference: graphite surfaces, acid-lime accents, generous rounded forms.
+   Components retain their existing structure, data, and semantic status colors. */
+@theme {
+  --color-indigo-50: #f0f7e4;
+  --color-indigo-100: #e1edc8;
+  --color-indigo-200: #c9e39d;
+  --color-indigo-300: #cef48f;
+  --color-indigo-400: #b6ec68;
+  --color-indigo-500: #92c928;
+  --color-indigo-600: #527f08;
+  --color-indigo-700: #3e6504;
+  --color-indigo-800: #30480f;
+  --color-indigo-900: #253514;
+  --color-indigo-950: #1d2614;
+  --color-zinc-950: #101010;
+  --color-zinc-900: #171717;
+  --color-zinc-800: #292929;
+  --color-zinc-700: #444440;
+  --color-zinc-600: #5d5d57;
+  --color-zinc-500: #82827c;
+  --color-zinc-400: #a9a9a2;
+}
+
+.dark {
+  --color-indigo-500: #b6ff28;
+  --color-indigo-600: #b6ff28;
+  --color-indigo-700: #c8ff65;
+}
+
+::selection { background: var(--color-brand); color: var(--surface-page); }
+input, textarea { caret-color: var(--color-brand); }
+input[type="checkbox"] { accent-color: var(--color-brand); }
+button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { user-select: none; }
+button:disabled { cursor: not-allowed; }
+
+/* Solid lime always uses graphite lettering, including the icon inside a CTA. */
+.dark [class~="bg-indigo-600"],
+.dark [class~="bg-[var(--color-brand)]"],
+.dark button[class~="bg-indigo-500"] {
+  color: #12150b;
+  box-shadow: none;
+}
+
+
+.app-shell { background: var(--surface-page); min-height: 100dvh; }
+.app-main { padding-bottom: 7rem; }
+.app-main h1 { letter-spacing: -.035em; font-size: clamp(1.8rem, 3vw, 2.35rem); line-height: 1.15; font-weight: 650; }
+.app-main h2 { letter-spacing: -.02em; }
+.app-header { background: var(--surface-page); border-color: var(--border-subtle); backdrop-filter: none; }
+.app-header button[aria-label*="perfil"],
+.app-header button[aria-label*="Entrar"],
+.app-header button[aria-label="Acessar perfil"] { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--color-brand); background: var(--surface-card); }
+.app-header > div:first-child > div:first-child { border-radius: 50%; }
+.app-main > div > button[class*="bg-[var(--color-brand)]"] { border-radius: 999px; padding-inline: 1.2rem; min-height: 44px; box-shadow: none; }
+
+aside[aria-label="Navegação principal"] { border-color: var(--border-subtle); }
+aside[aria-label="Navegação principal"] button[aria-current="page"] { background: var(--color-brand-light); color: var(--color-brand); box-shadow: none; }
+aside[aria-label="Navegação principal"] button[title="Abrir evolução deste espaço"] { border-radius: 24px; padding: 18px 14px; background: var(--surface-card); border-color: var(--border-subtle); }
+
+.action-coach, .planning-panel { border-radius: 26px; border-color: var(--border-subtle); background: var(--surface-card); box-shadow: none; }
+.action-coach { padding: 24px; }
+.action-coach h2 { font-size: 1.25rem; font-weight: 600; }
+.action-coach :is(input,select,textarea) { border-radius: 14px; background: var(--surface-elevated); border-color: var(--border-strong); }
+.action-coach button { border-radius: 999px; }
+.action-coach button[class*="bg-indigo-600"] { padding-inline: 22px; }
+.action-coach details { border-color: var(--border-subtle); }
+.action-coach summary { color: var(--text-secondary); }
+
+.task-card { padding: 20px 18px; background: var(--surface-card); border-color: var(--border-subtle); }
+.task-card:first-child { border-radius: 24px 24px 0 0; }
+.task-card:last-child { border-radius: 0 0 24px 24px; border-bottom: 0; }
+.task-card:only-child { border-radius: 24px; }
+.task-card h3 { font-weight: 550; letter-spacing: -.015em; }
+.task-card [role="checkbox"] { border-width: 1.5px; width: 25px; height: 25px; }
+.task-card [role="checkbox"][aria-checked="true"] { background: var(--color-brand); border-color: var(--color-brand); color: var(--surface-card); }
+
+section[aria-label="Planejamento semanal"] [aria-label="Escolher dia da semana"] button {
+  border: 1px solid transparent; border-radius: 18px; background: var(--surface-card); color: var(--text-secondary); min-height: 100px; gap: 7px;
+}
+section[aria-label="Planejamento semanal"] [aria-label="Escolher dia da semana"] button[aria-pressed="true"] { border-color: var(--color-brand); color: var(--text-primary); background: var(--surface-card); }
+section[aria-label="Planejamento semanal"] [aria-label="Escolher dia da semana"] button[aria-pressed="true"] > span:last-child { background: var(--color-brand); }
+section[aria-label="Planejamento semanal"] [aria-label="Escolher dia da semana"] button > span:nth-child(2) { font-weight: 500; font-size: 1.35rem; color: var(--text-primary); }
+
+nav[aria-label="Navegação inferior mobile"] { background: var(--surface-sidebar); backdrop-filter: none; border-color: var(--border-subtle); padding-top: 10px; }
+nav[aria-label="Navegação inferior mobile"] button { position: relative; background: transparent; color: var(--text-secondary); border-radius: 0; gap: 5px; }
+nav[aria-label="Navegação inferior mobile"] button svg { stroke-width: 1.6px; width: 22px; height: 22px; }
+nav[aria-label="Navegação inferior mobile"] button[aria-current="page"] { color: var(--color-brand); background: transparent; }
+nav[aria-label="Navegação inferior mobile"] button[aria-current="page"]::before { content: ""; position: absolute; top: -10px; width: 28px; height: 3px; background: var(--color-brand); border-radius: 0 0 8px 8px; }
+
+[role="dialog"] { border-radius: 28px; border-color: var(--border-subtle); box-shadow: 0 24px 100px #0006; }
+[role="dialog"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select) { border-radius: 14px; }
+[role="dialog"] > header { border-color: var(--border-subtle); }
+.profile-identity { flex-direction: column; background: transparent; border: 0; padding-block: 18px; }
+.profile-identity > div:first-child { width: 80px; height: 80px; border-radius: 50%; outline: 2px dashed var(--color-brand); outline-offset: 5px; box-shadow: none; }
+.profile-identity > div:last-child { text-align: center; }
+.profile-identity h3 { font-size: 1.65rem; margin-top: 6px; }
+.profile-identity p { justify-content: center; }
+
+@media (hover: hover) {
+  .task-card:hover { background: var(--surface-card-hover); }
+  nav[aria-label="Navegação inferior mobile"] button:hover { color: var(--text-primary); }
+}
+@media (max-width: 767px) {
+  .app-header { padding: 12px 18px; border-bottom: 0; }
+  .app-main { padding-top: 16px; padding-inline: 18px; }
+  .app-main h1 { font-size: 1.9rem; }
+  .action-coach { padding: 22px 18px; }
+  .app-main :is(input[type="text"],input[type="search"],select,textarea) { font-size: 16px; }
+  [role="dialog"] { max-width: 100%; }
+  .profile-identity p { flex-wrap: wrap; }
+}
