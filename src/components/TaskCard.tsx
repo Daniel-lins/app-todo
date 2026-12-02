@@ -166,7 +166,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           aria-checked={task.completed}
           onClick={handleToggle}
           aria-label={task.completed ? `Marcar "${task.title}" como pendente` : `Marcar "${task.title}" como concluída`}
-          className={`relative before:absolute before:inset-[-12px] mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:ring-offset-2 ${
+          className={`task-completion-toggle relative before:absolute before:inset-[-12px] mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:ring-offset-2 ${
             task.completed
               ? 'bg-[var(--color-brand)] text-white shadow-sm shadow-[var(--color-brand)]/30'
               : 'border-[1.5px] border-zinc-300 dark:border-zinc-600 hover:border-[var(--color-brand)] dark:hover:border-[var(--color-brand)] bg-white dark:bg-zinc-900'
@@ -503,7 +503,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           {task.subTasks.map((st) => (
             <div
               key={st.id}
-              className="flex items-center justify-between group/sub py-1 px-2 rounded-lg hover:bg-zinc-100/60 dark:hover:bg-zinc-800/50 transition-colors"
+              className="flex items-start gap-2 group/sub py-1 px-2 rounded-lg hover:bg-zinc-100/60 dark:hover:bg-zinc-800/50 transition-colors"
             >
               <button
                 type="button"
@@ -511,14 +511,14 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 aria-checked={st.completed}
                 onClick={() => onToggleSubTask(task.id, st.id)}
                 aria-label={st.completed ? `Marcar subtarefa "${st.title}" como pendente` : `Marcar subtarefa "${st.title}" como concluída`}
-                className="flex items-center gap-2.5 text-left text-xs text-zinc-700 dark:text-zinc-300"
+                className="subtask-completion-toggle flex flex-1 min-w-0 min-h-11 items-start gap-2.5 py-2.5 text-left text-sm leading-5 text-zinc-700 dark:text-zinc-300"
               >
                 {st.completed ? (
-                  <CheckSquare className="w-3.5 h-3.5 text-[var(--color-brand)]" />
+                  <CheckSquare className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-brand)]" />
                 ) : (
-                  <Square className="w-3.5 h-3.5 text-zinc-400" />
+                  <Square className="w-4 h-4 mt-0.5 shrink-0 text-zinc-400" />
                 )}
-                <span className={st.completed ? 'line-through text-zinc-400 dark:text-zinc-500' : ''}>
+                <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${st.completed ? 'line-through text-zinc-400 dark:text-zinc-500' : ''}`}>
                   {st.title}
                 </span>
               </button>
@@ -526,7 +526,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                 type="button"
                 onClick={() => onDeleteSubTask(task.id, st.id)}
                 aria-label={`Excluir subtarefa "${st.title}"`}
-                className="opacity-0 group-hover/sub:opacity-100 group-focus-within/sub:opacity-100 focus:opacity-100 p-1 text-zinc-400 hover:text-rose-500 transition-opacity"
+                className="opacity-0 group-hover/sub:opacity-100 group-focus-within/sub:opacity-100 focus:opacity-100 shrink-0 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-zinc-400 hover:text-rose-500 transition-opacity"
               >
                 <Trash2 className="w-3 h-3" />
               </button>
@@ -535,14 +535,14 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
           {/* Add subtask inline input */}
           {isAddingSub ? (
-            <form onSubmit={handleAddSubTaskSubmit} className="flex items-center gap-2 pt-1">
+            <form onSubmit={handleAddSubTaskSubmit} className="flex flex-wrap items-center gap-2 pt-1">
               <input
                 type="text"
                 autoFocus
                 value={newSubTaskTitle}
                 onChange={(e) => setNewSubTaskTitle(e.target.value)}
                 placeholder="Nome da subtarefa..."
-                className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 focus:outline-none focus:ring-1 focus:ring-[var(--color-brand)] text-zinc-900 dark:text-zinc-100"
+                className="flex-1 min-w-0 text-sm px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 focus:outline-none focus:ring-1 focus:ring-[var(--color-brand)] text-zinc-900 dark:text-zinc-100"
               />
               <button
                 type="submit"

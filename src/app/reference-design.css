@@ -72,8 +72,8 @@ aside[aria-label="Navegação principal"] button[title="Abrir evolução deste e
 .task-card:last-child { border-radius: 0 0 24px 24px; border-bottom: 0; }
 .task-card:only-child { border-radius: 24px; }
 .task-card h3 { font-weight: 550; letter-spacing: -.015em; }
-.task-card [role="checkbox"] { border-width: 1.5px; width: 25px; height: 25px; }
-.task-card [role="checkbox"][aria-checked="true"] { background: var(--color-brand); border-color: var(--color-brand); color: var(--surface-card); }
+.task-card .task-completion-toggle { border-width: 1.5px; width: 25px; height: 25px; }
+.task-card .task-completion-toggle[aria-checked="true"] { background: var(--color-brand); border-color: var(--color-brand); color: var(--surface-card); }
 
 section[aria-label="Planejamento semanal"] [aria-label="Escolher dia da semana"] button {
   border: 1px solid transparent; border-radius: 18px; background: var(--surface-card); color: var(--text-secondary); min-height: 100px; gap: 7px;
